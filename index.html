@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opening Curiosity in Natural History Museums: An Exploration</title>
+<meta name="claude:search" content="A simple vertical timeline in English from May 2024 to the present, tracing weekly museum sessions with a child and a series of museum AI prototypes for children and adults, starting from a vision note that opens in place. Each node is a dated entry with a short description, some with a button that opens the live prototype. Plain white page with dates on the left, one ochre line, and entries on the right, like a naturalist's dated field entries.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@700;900&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-personal, calm and plain
+   IDEA dated entries in a field notebook, read top to bottom
+   PICTURE the timeline itself: one ochre line with round markers, each prototype a card you can open
+   COLOUR white ground, umber ink, ochre line, grey-blue links
+   TYPE Noto Serif for dates and title + Noto Sans text
+   LAYOUT dates in a right-aligned column on the left, the line beside them, every entry on the right; on phones the line moves to the left edge */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15130f);--ink:light-dark(#1f1913,#f3ece2);--soft:light-dark(#62574b,#bdb1a2);--ochre:light-dark(#e9a326,#d69a2e);--link:light-dark(#3d6278,#9fc2d6);--rule:light-dark(#ece4d8,#332d26);--card:light-dark(#fbf7f0,#1e1b16);--side:light-dark(#8f8a80,#9c968b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:980px;margin:0 auto;padding:clamp(36px,6vw,72px) max(5vw,16px) 48px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header h1{font-family:"Noto Serif",Georgia,serif;font-weight:900;font-size:clamp(30px,5vw,44px);line-height:1.15;margin:0 0 10px;letter-spacing:-.01em;text-wrap:balance}
+header p{margin:0;color:var(--soft);max-width:38em}
+.who{font-weight:500;color:var(--soft)!important;margin:4px 0 14px!important;font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px!important;font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.dot{display:inline-block;width:13px;height:13px;border-radius:50%}
+.dot.kid{background:var(--ochre)}
+.dot.oth{border:3px solid var(--side);background:var(--bg)}
+</style>
+<div class="wrap">
+<header>
+  <h1>Opening Curiosity in Natural History Museums: An Exploration</h1>
+  <p class="who">Hailun Zhou</p>
+  <p>In May 2024, I wrote down a question: what would it be like for a child to explore a museum with a patient, knowledgeable companion? This page traces how I have been trying to answer it, step by step.</p>
+  <p class="legend"><span><i class="dot kid"></i>Children&#x27;s version</span><span><i class="dot oth"></i>Other museum guide prototypes</span></p>
+</header>
+
+<style>
+.tl{list-style:none;margin:44px 0 0;padding:0;position:relative;--dc:clamp(7.6em,24%,14em);--g:clamp(40px,6vw,56px)}
+.tl::before{content:"";position:absolute;left:calc(var(--dc) + var(--g)/2);transform:translateX(-50%);top:8px;bottom:8px;width:3px;background:var(--ochre);border-radius:2px}
+.tl li{display:grid;grid-template-columns:var(--dc) var(--g) minmax(0,1fr);padding:0 0 34px;position:relative}
+.tl li::before{content:"";position:absolute;left:calc(var(--dc) + var(--g)/2);transform:translateX(-50%);top:6px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:4px solid var(--ochre);box-sizing:border-box}
+.tl li>*{grid-row:1}
+.tl li>time{grid-column:1;text-align:right}
+.tl li>div{grid-column:3}
+.tl li.main::before{background:var(--ochre)}
+.tl li.now::before{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--ochre) 25%,transparent)}}
+.tl time{font-family:"Noto Serif",Georgia,serif;font-weight:900;font-size:16px;white-space:nowrap;line-height:1.6}
+.tl time br{display:block}
+.tl h2{font-size:19px;font-weight:700;margin:0 0 4px;line-height:1.4}
+.tl p{margin:0;color:var(--soft)}
+.tl .card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px 18px}
+.open{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--link);color:var(--link);font-weight:500;font-size:15px;text-decoration:none}
+.open:hover,.open:focus-visible{background:var(--link);color:var(--bg);outline:none}
+.small{font-size:13px;color:var(--soft);margin-top:6px!important}
+.note-full{margin-top:12px}
+.note-full summary{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--link);color:var(--link);font-weight:500;font-size:15px;cursor:pointer;list-style:none}
+.note-full summary::-webkit-details-marker{display:none}
+.note-full summary:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.note-full[open] summary{background:var(--link);color:var(--bg)}
+.note-full article{margin-top:16px;padding:20px 22px;background:var(--bg);border:1px solid var(--rule);border-radius:10px;font-family:Georgia,"Times New Roman",serif;font-size:16px;line-height:1.7}
+.note-full article h3{font-size:20px;margin:0 0 2px;letter-spacing:.02em}
+.note-full article h4{font-size:15px;font-weight:700;margin:22px 0 6px;color:var(--ink)}
+.tl .note-full article p{color:var(--ink);margin:0 0 12px;max-width:66ch}
+.tl .note-full article p.small{color:var(--soft);margin-bottom:16px}
+.tl li.side::before{background:var(--bg);border-color:var(--side)}
+.tl li.side .card{background:transparent;border-style:dashed}
+.tl li.side h2,.tl li.side>time{color:var(--soft)}
+.tl p.tag{font-size:12.5px;line-height:1.4;color:var(--side);margin:0 0 4px}
+@media(max-width:440px){
+.tl::before{left:9px;transform:none}
+.tl li{grid-template-columns:minmax(0,1fr);padding-left:36px}
+.tl li::before{left:2px;transform:none}
+.tl li>*{grid-row:auto}
+.tl li:nth-child(n)>time,.tl li:nth-child(n)>div{grid-column:1;text-align:left}
+}
+</style>
+<ol class="tl">
+  <li>
+    <time>2024.5</time>
+    <div class="card"><h2>First project vision note</h2>
+    <details class="note-full"><summary>Read the original note</summary><article lang="en"><h3>The Spark of Curiosity</h3><p class="small">Curious Creatures — Project Vision Note, May 2024</p>
+<p>Every time I wander through a museum, an art gallery, or a science center, my curiosity and my mind are opened, again and again.</p>
+<h4>The world is so wondrous</h4>
+<p>It was exploring the interactive exhibits in museums that first revealed to me the charm of science. By personally operating and experiencing experiments in physics, chemistry, and other sciences, scientific principles took on a tangible form. All that scientific knowledge, everything that needed explaining, was shown through interaction — this was the first time I felt genuine curiosity about the world.</p>
+<p>It was the works in art galleries that made me understand the power of artistic expression. When a piece resonates with me, in that moment of encounter, I feel joy, sorrow, surging passion, or quiet contemplation — the charm of artistic expression and the universality of human emotion connect the hearts of everyone through a force that transcends language. Sometimes I encounter an artist&#x27;s unexpected way of expressing something, and creativity and imagination bring a new way of thinking, a spark of inspiration; or an artist&#x27;s sharp eye and refined skill carry me back — to a country, a street, in an age before cameras existed — or place me within a historical event itself.</p>
+<p>In natural history museums, the wonder and beauty of living things slowly unfold before me. A magnificent dinosaur skeleton standing at the center of the hall sparks curiosity about the causes of its extinction — and soon after, thoughts about how climate change might affect humanity; through a deeper understanding of plants, animals, and humans, by observing their specimens, their skeletons, their process of evolution, I find myself deeply struck by the almost miraculous intelligence and adaptability of life&#x27;s evolution, and I come to understand that every living thing on Earth holds its own unique value of existence — which expands into a sense of awe and respect for every form of life.</p>
+<p>It was the artifacts in history museums that unfolded the splendor of the past before me. It was the lamassu — with a human head, a bull&#x27;s body, and a bird&#x27;s wings, powerful yet gentle-faced — that sparked my curiosity about Mesopotamian civilization; it was the towering pharaoh statues in the Egyptian halls, telling me the mysterious stories of the Nile; it was the elegant sculptures of ancient Rome and Greece, which made me understand the beauty of humanity as a living species; it was the images painted across the surface of ancient Chinese vases, the embroidered prints of the Qing dynasty, the finely carved objects in the corner curio cabinets, which showed me a Chinese civilization I had never fully grasped; it was the medieval European exhibitions, from religious paintings and sculptures to knights&#x27; armor, which carried me back to an age full of legend and adventure — from religious faith to chivalric spirit, from artistic flourishing to the brutality of war, the scroll of history unfolding here. The splendor of different civilizations, humanity&#x27;s shared intelligence and creativity, each artifact a witness to a chapter of history — and so my curiosity for history, politics, and culture began.</p>
+<p>It was the planetarium and science center that slowly revealed to me the mysteries of the universe and the stars. There, I marvel at the vastness and mystery of the cosmos. Through the Cassini probe, drifting in the Saturn system nearly 900 million miles from Earth, I saw Saturn&#x27;s elegant, mesmerizing rings; I saw Earth, a tiny point of light flickering in the distant darkness; I saw water aboard a space station no longer flowing but gathering, floating together in the air; I saw the desolate surfaces of the Moon and Mars, and thought of civilization after civilization rising from desolation on Earth — from Mesopotamia to modern cities — and I began to imagine structures rising on another planet, humans settling there, living there, gazing back at Earth from afar. Don&#x27;t ask why, if Earth is so vast, humanity still needs to explore other worlds: it is that fearless spirit of exploration that inspires and drives humanity to keep exploring the unknown — from ancient seafarers to modern astronauts, humanity has never stopped exploring.</p>
+<p>So what if the learning process took on an entirely different form?</p>
+<h4>Inspiration and vision</h4>
+<p>If we could deepen people&#x27;s understanding of the world from a very young age — visiting art galleries and museums lets children encounter different cultures, histories, and works of art, enriching their cultural literacy and historical knowledge. Visiting a history museum, children can see ancient artifacts and historical exhibits: Egyptian mummies, Chinese bronzes, Greek and Roman sculptures, artifacts and artworks from the Middle East, historical art from the medieval and Renaissance periods, and more. Through visiting museums and galleries to learn about history and culture from around the world, they come to recognize global diversity and richness. Exposed to these different civilizations and cultures, children will recognize the diversity and complexity of the world, understand difference, cultivate respect and tolerance for other cultures, help form a global outlook, build a sense of global citizenship, and awaken curiosity and a desire to explore.</p>
+<p>And what if they were accompanied by an all-knowing, endlessly learned friend? (I believe what matters most is that this “intelligence” expresses itself in a way that is imperceptible, almost automatic.)</p>
+<p>Every city rich in art and culture — New York, Paris, London, Berlin, and others — holds abundant public art resources. Its museums, galleries, and science centers are undoubtedly among the ideal settings for early childhood education. If children could be immersed in these artistic and cultural spaces, turning galleries and museums into places of real learning, places for expanding curiosity — by making use of these resources, one could design a set of learning content centered on knowledge and inspiration, guided by an “intelligent application,” to learn about history, science, and art directly within museums and galleries. Coming to know and understand as much as possible of what was previously unknown, understanding knowledge systematically, sparking curiosity, receiving inspiration.</p>
+<p>In this way, a person would no longer be limited by the educational level of their surrounding environment. A high-tech, intelligent system would accompany visitors in museums or science centers, offering a user-centered, understanding-oriented way of learning. It would provide the relevant background knowledge and information needed to gain a basic, coherent understanding of a subject, or to grasp, in a humanistic sense, the content of a field, with a desire to understand it further. (Artificial intelligence also has the ability to adjust its language to suit people of every age.)</p>
+<p>I believe every “person” holds different potential, but many are constrained by their environment or family circumstances, unable to fully realize themselves — I find this a profound waste, truly a pity. How can technology be made to benefit ordinary children and young people? Before they even become aware that “education” can change a life, I hope the light of education and knowledge can reach them, sparking their interest in “knowledge and wisdom,” awakening them to learning.</p>
+<p>What a happy thing that would be!</p>
+</article></details></div>
+  </li>
+  <li class="main">
+    <time>2025.1 –<br>2026.7</time>
+    <div class="card"><h2>Curiosity Expedition (Paris)</h2><p>Once a week, I took one child to a museum or library. Each session focused on one animal: observing, drawing, reading, and talking with AI. This experience directly shaped the design of Curious Creatures.</p>
+    <a class="open" href="https://curiosityexpedition.com/">Visit website ↗</a></div>
+  </li>
+  <li class="main">
+    <time>2025.8</time>
+    <div class="card"><h2>Curious Creatures (English)</h2><p>First launched as The Booktalker (Animal Superpowers): children ask questions out loud and hear the answers spoken back. The first version was a web app that opens in a phone or computer browser. It was later renamed Curious Creatures and built in four language versions: English, French, Chinese and German.</p>
+    <a class="open" href="https://the-booktalker-animal-s-superpower.vercel.app/">Open prototype ↗</a></div>
+  </li>
+  <li class="side">
+    <time>2026.3</time>
+    <div class="card"><p class="tag">Other museum guide prototype</p><h2>Desert Exhibition AI Voice Guide</h2><p>A personal project built for the desert exhibition at the Muséum national d&#x27;Histoire naturelle in Paris. It answers visitors&#x27; questions using the book published alongside the exhibition.</p>
+    <p class="small">Note: not affiliated with the museum.</p>
+    <a class="open" href="https://desert-exhibition-test2.streamlit.app/">Open prototype ↗</a></div>
+  </li>
+  <li class="side">
+    <time>2026.4</time>
+    <div class="card"><p class="tag">Other museum guide prototype</p><h2>Curiosity Expedition · Voice Guide for Adults</h2><p>A museum guide for curious adults, with three modes. In one of them, it first answers the visitor&#x27;s question, then links it to similar ideas in other fields, such as physics or economics, the way a knowledgeable companion might talk it through with you.</p>
+    <a class="open" href="https://museumguidev40py-updfsysfcg2kwpzfheza5r.streamlit.app/">Open prototype ↗</a></div>
+  </li>
+  <li class="main">
+    <time>2026.11</time>
+    <div class="card"><h2>Curious Creatures · Chinese version: Android app and smartwatch</h2><p>The Chinese version was first built as an Android app, followed by a smartwatch version. I noticed that when children used the phone, their eyes often stayed on the text on the screen rather than on the specimen in front of them. So I designed the watch-and-earbuds version: children ask out loud, listen through their earbuds, and keep their eyes on the animal. They can choose the voice of a boy or girl their own age, and the way it speaks adapts to their age.</p>
+    <p class="small">The installation file is not public. To try it on your own Android phone, contact hailunwork@gmail.com. The Chinese web version can be tried in any browser.</p>
+    <a class="open" href="https://curious-creatures-zh.vercel.app/">Open Chinese web version ↗</a></div>
+  </li>
+  <li class="main now">
+    <time>2026.12</time>
+    <div><h2>Curious Creatures · Preparing field tests of the Chinese version</h2></div>
+  </li>
+</ol>
+
+<style>
+footer{border-top:1px solid var(--rule);padding-top:18px;font-size:14px;color:var(--soft)}
+</style>
+<footer>If you have any questions, please email me at hailunwork@gmail.com.<br>Hailun Zhou</footer>
+</div>
+</body>
+</html>
